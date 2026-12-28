@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#b91543">
+<meta name="description" content="Convite especial para os 8 anos da Valentina — Cherry Party!">
+<title>Valentina 8 anos | Cherry Party 🍒</title>
+<style>
+:root{--pink:#ffe8ee;--red:#b91543;--deep:#7e1234;--cream:#fff9f5;--ink:#571c30}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 10%,#fff 0 5%,transparent 27%),linear-gradient(145deg,#ffd8e2,#fff0f3 48%,#ffc7d5);color:var(--ink);font-family:Georgia,'Times New Roman',serif;min-height:100vh;padding:24px 14px}
+.card{max-width:560px;margin:auto;background:rgba(255,250,248,.94);border:1px solid #fff;border-radius:30px;box-shadow:0 24px 70px #8b123333;overflow:hidden}
+.hero{text-align:center;padding:36px 24px 24px;background:linear-gradient(160deg,#fff1f4,#ffd5df)}
+.eyebrow{font:700 11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:var(--red)}
+h1{font-size:clamp(48px,12vw,76px);line-height:.92;color:var(--red);margin:16px 0 8px;text-shadow:0 3px #fff,0 7px 18px #b9154322}
+.age{font-size:22px;color:var(--deep);letter-spacing:2px}.cherries{font-size:76px;filter:drop-shadow(0 9px 5px #6b1b3328);margin:10px 0}
+.ribbon{display:inline-block;background:var(--red);color:#fff;padding:10px 24px;border-radius:30px;font:700 12px Arial,sans-serif;letter-spacing:3px;box-shadow:0 7px 18px #b9154330}
+.content{padding:28px 26px 32px;text-align:center}.intro{font-size:19px;line-height:1.5;margin:0 auto 22px;max-width:390px}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}.detail{background:#fff0f3;border:1px solid #f8c5d2;border-radius:17px;padding:15px 10px}
+.detail small{display:block;font:700 10px Arial,sans-serif;letter-spacing:2px;color:#a04b64;margin-bottom:7px}.detail strong{font-size:17px;color:var(--deep)}
+.place{background:#fff;border-radius:18px;padding:16px;border:1px dashed #e9a5b7;margin:12px 0 22px}.place strong{display:block;font-size:20px;color:var(--red);margin-bottom:5px}.place span{font:13px Arial,sans-serif;line-height:1.5}
+.count-title{font:700 10px Arial,sans-serif;letter-spacing:3px;color:#a04b64;margin:22px 0 12px}.count{display:flex;justify-content:center;gap:9px}
+.unit{background:var(--deep);color:#fff;border-radius:12px;min-width:65px;padding:11px 6px}.unit b{display:block;font:700 25px Arial,sans-serif}.unit span{font:9px Arial,sans-serif;letter-spacing:1px}
+.formbox{margin-top:28px;text-align:left;background:#fff4f6;border-radius:20px;padding:20px;border:1px solid #f4c2ce}
+.formbox h2{text-align:center;color:var(--red);font-size:25px;margin:0 0 8px}.formbox p{text-align:center;font:13px Arial,sans-serif;color:#8c5364;margin:0 0 18px}
+label{display:block;font:700 12px Arial,sans-serif;margin:13px 0 7px;color:var(--deep)}
+input,select{width:100%;padding:14px;border:1px solid #e8aaba;border-radius:12px;background:white;font:16px Arial,sans-serif;color:var(--ink)}
+button{width:100%;border:0;border-radius:30px;background:var(--red);color:#fff;padding:16px;margin-top:18px;font:700 14px Arial,sans-serif;letter-spacing:1px;cursor:pointer;box-shadow:0 8px 18px #b9154330}
+button:hover{background:var(--deep)}.note{text-align:center;font:11px Arial,sans-serif;color:#9b6675;margin-top:13px}
+.footer{text-align:center;padding:0 20px 25px;color:#a04b64;font:12px Arial,sans-serif}.heart{color:var(--red)}
+@media(max-width:380px){.details{grid-template-columns:1fr}.unit{min-width:57px}}
+</style></head>
+<body>
+<main class="card">
+<header class="hero">
+<div class="eyebrow">Você está convidado para uma festa especial</div>
+<div class="cherries" aria-label="cerejas">🍒</div>
+<div class="ribbon">CHERRY PARTY</div>
+<h1>Valentina</h1><div class="age">8 anos de doçura!</div>
+</header>
+<section class="content">
+<p class="intro">Prepare o coração para uma comemoração cheia de alegria, carinho e momentos especiais. Sua presença vai deixar esse dia ainda mais doce!</p>
+<div class="details">
+<div class="detail"><small>DATA</small><strong>08 de janeiro</strong></div>
+<div class="detail"><small>HORÁRIO</small><strong>19h30</strong></div>
+</div>
+<div class="place"><strong>🍒 Pizzaria Navegantes</strong><span>Cabo Branco · João Pessoa – PB</span></div>
+<div class="count-title">A CONTAGEM REGRESSIVA JÁ COMEÇOU</div>
+<div class="count" id="count">
+<div class="unit"><b>--</b><span>DIAS</span></div><div class="unit"><b>--</b><span>HORAS</span></div><div class="unit"><b>--</b><span>MIN</span></div><div class="unit"><b>--</b><span>SEG</span></div>
+</div>
+<form class="formbox" id="rsvp">
+<h2>Confirme sua presença</h2><p>Vai ser uma alegria comemorar com você!</p>
+<label for="nome">Seu nome</label><input id="nome" name="nome" placeholder="Digite seu nome" required maxlength="80">
+<label for="acomp">Quantidade de acompanhantes</label>
+<select id="acomp" name="acomp">
+<option value="0">Vou sozinho(a)</option><option value="1">1 pessoa</option><option value="2">2 pessoas</option><option value="3">3 pessoas</option><option value="4">4 pessoas</option><option value="5">5 pessoas</option><option value="6">6 pessoas</option><option value="7">7 pessoas</option><option value="8">8 pessoas</option><option value="9">9 pessoas</option><option value="10">10 pessoas</option>
+</select>
+<button type="submit">CONFIRMAR PELO WHATSAPP ♥</button>
+<div class="note">A quantidade informada é além de você.</div>
+</form></section>
+<footer class="footer">Feito com <span class="heart">♥</span> para celebrar os 8 anos da Valentina</footer>
+</main>
+<script>
+const target=new Date('2027-01-08T19:30:00-03:00').getTime();
+function tick(){let d=Math.max(0,target-Date.now());let vals=[Math.floor(d/86400000),Math.floor(d/3600000)%24,Math.floor(d/60000)%60,Math.floor(d/1000)%60];document.querySelectorAll('#count b').forEach((e,i)=>e.textContent=String(vals[i]).padStart(2,'0'))}
+tick();setInterval(tick,1000);
+document.getElementById('rsvp').addEventListener('submit',e=>{e.preventDefault();let n=document.getElementById('nome').value.trim(),a=Number(document.getElementById('acomp').value);let qtd=a===0?'Vou sozinho(a)':`${a} acompanhante(s)`;let msg=`Olá! Confirmo minha presença no aniversário de 8 anos da Valentina! 🍒\nNome: ${n}\nAcompanhantes: ${qtd}`;window.open('https://wa.me/5583996092007?text='+encodeURIComponent(msg),'_blank','noopener')});
+</script>
+</body></html>
