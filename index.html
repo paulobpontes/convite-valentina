@@ -64,6 +64,24 @@ button:hover{background:var(--deep)}.note{text-align:center;font:11px Arial,sans
 const target=new Date('2027-01-08T19:30:00-03:00').getTime();
 function tick(){let d=Math.max(0,target-Date.now());let vals=[Math.floor(d/86400000),Math.floor(d/3600000)%24,Math.floor(d/60000)%60,Math.floor(d/1000)%60];document.querySelectorAll('#count b').forEach((e,i)=>e.textContent=String(vals[i]).padStart(2,'0'))}
 tick();setInterval(tick,1000);
-document.getElementById('rsvp').addEventListener('submit',e=>{e.preventDefault();let n=document.getElementById('nome').value.trim(),a=Number(document.getElementById('acomp').value);let qtd=a===0?'Vou sozinho(a)':`${a} acompanhante(s)`;let msg=`Olá! Confirmo minha presença no aniversário de 8 anos da Valentina! 🍒\nNome: ${n}\nAcompanhantes: ${qtd}`;window.open('https://wa.me/5583996092007?text='+encodeURIComponent(msg),'_blank','noopener')});
+const SUPABASE_URL='https://igfjvfxrshuosxlnmfbn.supabase.co';
+const SUPABASE_KEY='sb_publishable_-ng3cCNn13P6GoBE1apBhQ_SsZuJony';
+document.getElementById('rsvp').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const form=e.currentTarget,btn=form.querySelector('button');
+ const n=document.getElementById('nome').value.trim(),a=Number(document.getElementById('acomp').value);
+ if(n.length<2){alert('Informe seu nome.');return}
+ btn.disabled=true;btn.textContent='SALVANDO CONFIRMAÇÃO...';
+ try{
+  const response=await fetch(SUPABASE_URL+'/rest/v1/rsvps',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Prefer':'return=minimal'},body:JSON.stringify({guest_name:n,companions:a,attendance_status:'confirmed'})});
+  if(!response.ok)throw new Error(await response.text());
+  const qtd=a===0?'Vou sozinho(a)':a+' acompanhante(s)';
+  const message='Olá! Confirmo minha presença no aniversário de 8 anos da Valentina! 🍒\\nNome: '+n+'\\nAcompanhantes: '+qtd;
+  alert('Presença confirmada com sucesso! Obrigado! 🍒');
+  window.open('https://wa.me/5583996092007?text='+encodeURIComponent(message),'_blank','noopener');
+  form.reset();
+ }catch(err){alert('Não foi possível registrar sua confirmação. Tente novamente ou fale com a família pelo WhatsApp.');console.error(err)}
+ finally{btn.disabled=false;btn.textContent='CONFIRMAR PELO WHATSAPP ♥'}
+});
 </script>
 </body></html>
